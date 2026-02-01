@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine's Message for You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 30%, #ff1493 70%, #dc143c 100%);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Background hearts container */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            opacity: 0;
+            animation: floatHeart 15s infinite linear;
+        }
+
+        .heart:nth-child(2n) {
+            color: rgba(255, 182, 193, 0.8);
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(3n) {
+            color: rgba(255, 105, 180, 0.6);
+            animation-duration: 25s;
+            animation-delay: 4s;
+        }
+
+        .heart:nth-child(4n) {
+            color: rgba(255, 20, 147, 0.9);
+            animation-duration: 18s;
+            animation-delay: 1s;
+        }
+
+        /* Main content container */
+        .container {
+            max-width: 900px;
+            width: 90%;
+            text-align: center;
+            padding: 40px;
+            z-index: 10;
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+        }
+
+        /* Title styles */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.5s forwards 0.5s;
+        }
+
+        /* Message container */
+        .message-container {
+            margin: 40px 0;
+            position: relative;
+        }
+
+        .message {
+            font-size: 1.8rem;
+            line-height: 1.6;
+            margin: 30px 0;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1.5s forwards 1.2s;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* Animated hearts within the container */
+        .heart-beat-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 40px;
+        }
+
+        .heart-beat {
+            font-size: 3.5rem;
+            color: #ff3860;
+            animation: beat 1.2s infinite;
+            text-shadow: 0 0 20px rgba(255, 56, 96, 0.7);
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        .heart-beat:nth-child(1) {
+            animation-delay: 0.1s;
+            animation: beat 1.2s infinite, fadeInScale 1s forwards 1.8s;
+        }
+
+        .heart-beat:nth-child(2) {
+            animation-delay: 0.2s;
+            animation: beat 1.2s infinite, fadeInScale 1s forwards 2s;
+        }
+
+        .heart-beat:nth-child(3) {
+            animation-delay: 0.3s;
+            animation: beat 1.2s infinite, fadeInScale 1s forwards 2.2s;
+        }
+
+        /* Signature */
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeIn 2s forwards 3.5s;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Button for interaction */
+        .valentine-button {
+            background: linear-gradient(to right, #ff3860, #ff6b9d);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            letter-spacing: 1px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 3s;
+            box-shadow: 0 5px 15px rgba(255, 56, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .valentine-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 56, 96, 0.6);
+            letter-spacing: 2px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 40px;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            opacity: 0;
+            animation: fadeIn 2s forwards 4s;
+        }
+
+        /* Animations */
+        @keyframes floatHeart {
+            0% {
+                top: 100%;
+                left: var(--start-x);
+                opacity: 0;
+                transform: rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: -10%;
+                left: var(--end-x);
+                opacity: 0;
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes beat {
+            0%, 50%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            75% {
+                transform: scale(0.9);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        /* Letter-by-letter animation */
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            animation: glow 2s infinite;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+                width: 95%;
+            }
+            
+            .title {
+                font-size: 3.5rem;
+            }
+            
+            .message-text {
+                font-size: 1.8rem;
+            }
+            
+            .heart-beat {
+                font-size: 2.5rem;
+            }
+            
+            .signature {
+                font-size: 2rem;
+            }
+            
+            .valentine-button {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.8rem;
+            }
+            
+            .message-text {
+                font-size: 1.5rem;
+            }
+            
+            .heart-beat-container {
+                gap: 20px;
+            }
+            
+            .heart-beat {
+                font-size: 2rem;
+            }
+            
+            .signature {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background floating hearts -->
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="title">Happy Valentine's Day</h1>
+        
+        <div class="message-container">
+            <div class="message">
+                <p class="message-text" id="animated-text">My love for you is like a never-ending story, written in the stars and whispered by the wind.</p>
+            </div>
+            
+            <div class="heart-beat-container">
+                <div class="heart-beat"><i class="fas fa-heart"></i></div>
+                <div class="heart-beat"><i class="fas fa-heart"></i></div>
+                <div class="heart-beat"><i class="fas fa-heart"></i></div>
+            </div>
+        </div>
+        
+        <p class="signature">With all my love, forever</p>
+        
+        <button class="valentine-button" id="reveal-button">
+            <i class="fas fa-gift"></i> Click for a Special Message
+        </button>
+        
+        <div class="footer">
+            Made with <i class="fas fa-heart" style="color:#ff3860"></i> for you
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartCount = 25;
+        
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            
+            // Random position and animation properties
+            const startX = Math.random() * 100;
+            const endX = Math.random() * 100;
+            const delay = Math.random() * 5;
+            const duration = 15 + Math.random() * 20;
+            
+            heart.style.setProperty('--start-x', `${startX}vw`);
+            heart.style.setProperty('--end-x', `${endX}vw`);
+            heart.style.left = `${startX}vw`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.fontSize = `${15 + Math.random() * 20}px`;
+            
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Animate text letter by letter
+        const animatedText = document.getElementById('animated-text');
+        const text = animatedText.textContent;
+        animatedText.textContent = '';
+        
+        for (let i = 0; i < text.length; i++) {
+            const span = document.createElement('span');
+            span.classList.add('letter');
+            span.textContent = text[i];
+            span.style.animationDelay = `${1.5 + (i * 0.05)}s`;
+            animatedText.appendChild(span);
+        }
+        
+        // Button click interaction
+        const revealButton = document.getElementById('reveal-button');
+        const messages = [
+            "Every moment with you feels like a beautiful dream I never want to wake up from.",
+            "Your smile is my favorite sunrise, your laugh my favorite melody.",
+            "If I could give you one thing in life, I would give you the ability to see yourself through my eyes, only then would you realize how special you are to me.",
+            "In your arms is exactly where I want to be, where nothing else matters except us.",
+            "You are the missing piece I never knew I was searching for."
+        ];
+        
+        let messageIndex = 0;
+        
+        revealButton.addEventListener('click', function() {
+            // Change the message text
+            const messageText = document.querySelector('.message-text');
+            messageText.style.opacity = '0';
+            messageText.style.transition = 'opacity 0.5s';
+            
+            setTimeout(() => {
+                // Clear existing letters
+                messageText.innerHTML = '';
+                
+                // Create new message with letter-by-letter animation
+                const newMessage = messages[messageIndex];
+                for (let i = 0; i < newMessage.length; i++) {
+                    const span = document.createElement('span');
+                    span.classList.add('letter');
+                    span.textContent = newMessage[i];
+                    span.style.animationDelay = `${i * 0.05}s`;
+                    messageText.appendChild(span);
+                }
+                
+                messageText.style.opacity = '1';
+                
+                // Update message index
+                messageIndex = (messageIndex + 1) % messages.length;
+                
+                // Update button text
+                revealButton.innerHTML = `<i class="fas fa-gift"></i> Another Special Message`;
+                
+                // Add pulse animation to hearts
+                const hearts = document.querySelectorAll('.heart-beat');
+                hearts.forEach(heart => {
+                    heart.style.animation = 'none';
+                    setTimeout(() => {
+                        heart.style.animation = 'beat 1.2s infinite';
+                    }, 10);
+                });
+            }, 500);
+        });
+        
+        // Add some random twinkling stars for more magic
+        const container = document.querySelector('.container');
+        for (let i = 0; i < 15; i++) {
+            const star = document.createElement('div');
+            star.innerHTML = '✨';
+            star.style.position = 'absolute';
+            star.style.fontSize = `${10 + Math.random() * 15}px`;
+            star.style.left = `${Math.random() * 100}%`;
+            star.style.top = `${Math.random() * 100}%`;
+            star.style.opacity = '0';
+            star.style.animation = `fadeIn 3s infinite ${Math.random() * 5}s alternate`;
+            container.appendChild(star);
+        }
+    </script>
+</body>
+</html>
